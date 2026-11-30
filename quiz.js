@@ -1,19 +1,26 @@
+// Quiz questions array
 const quizQuestions = [
-  { question: "What is the capital of France?", answer: "paris" },
-  { question: "How many days are in a week?", answer: "7" },
-  { question: "What color do you get by mixing red and white?", answer: "pink" },
-  { question: "Which planet is known as the Red Planet?", answer: "mars" },
-  { question: "What is 5 + 3?", answer: "8" }
+  { question: "What does CPU stand for?", answer: "central processing unit" },
+  { question: "Which device do you use to type on a computer?", answer: "keyboard" },
+  { question: "What does RAM stand for?", answer: "random access memory" },
+  { question: "Which company created the Windows operating system?", answer: "microsoft" },
+  { question: "What does HTML stand for?", answer: "hypertext markup language" }
 ];
 
+// Function to run the quiz
 function runQuiz() {
-  let score = 0;
+  let score = 0; // Initialize score
 
   for (let i = 0; i < quizQuestions.length; i++) {
+    // Take user input (Cancel returns null, so fall back to an empty string)
     const response = prompt(quizQuestions[i].question);
-    const userAnswer = (response || "").toLowerCase().trim();
 
-    if (userAnswer === quizQuestions[i].answer) {
+    // Normalize the input
+    const userAnswer = (response || "").toLowerCase().trim();
+    const correctAnswer = quizQuestions[i].answer.toLowerCase().trim();
+
+    // Check answer and give immediate feedback
+    if (userAnswer === correctAnswer) {
       score++;
       alert("Correct!");
     } else {
@@ -21,6 +28,7 @@ function runQuiz() {
     }
   }
 
+  // Show final score
   alert("Quiz complete! Your score is " + score + " out of " + quizQuestions.length + ".");
 }
 
